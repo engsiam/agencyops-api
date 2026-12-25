@@ -2,7 +2,6 @@ import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import swaggerUi from 'swagger-ui-express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
@@ -66,7 +65,19 @@ const publicUser = (u: Doc) => {
 };
 
 app.get('/', (_req, res) => res.type('html').send(landingHtml));
-app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi as any));
+// Swagger UI from CDN: swagger-ui-express static assets are not bundled
+// into the Vercel serverless function, which left /api/docs blank in prod.
+const swaggerHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgencyOps API — Swagger Docs</title>
+<link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui.css">
+<style>body{margin:0;background:#fafafa}.topbar{display:none}</style></head>
+<body><div id="swagger-ui"></div>
+<script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+<script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-standalone-preset.js"></script>
+<script>window.onload=()=>{window.ui=SwaggerUIBundle({url:'/api/openapi.json',dom_id:'#swagger-ui',deepLinking:true,presets:[SwaggerUIBundle.presets.apis,SwaggerUIStandalonePreset],layout:'StandaloneLayout',persistAuthorization:true});};</script>
+</body></html>`;
+app.get(['/api/docs', '/api/docs/'], (_req, res) => res.type('html').send(swaggerHtml));
 app.get('/api/openapi.json', (_req, res) => res.json(openapi));
 
 app.get('/api/health', wrap(async (_req, res) => {
