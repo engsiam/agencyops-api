@@ -6,7 +6,7 @@ JWT authentication and role-based access control.
 **Stack:** Node.js · Express · TypeScript (strict) · MongoDB via Mongoose · zod validation ·
 Swagger/OpenAPI · Jest + supertest · Docker
 
-**Live demo:** https://agencyops-api.vercel.app · **Docs:** https://agencyops-api.vercel.app/api/docs
+**Live demo:** https://agencyops-api-engsiams-projects.vercel.app · **Docs:** https://agencyops-api-engsiams-projects.vercel.app/api/docs
 
 Built by **Md. Shohrab Hossain** · INFINISOFT TECHNOLOGY · [infinisoftech.com](https://infinisoftech.com) ·
 [LinkedIn](https://www.linkedin.com/in/md-shohrab-hossain-dev) · [GitHub](https://github.com/engsiam)
@@ -40,14 +40,14 @@ tasks, and managers who run delivery.
 ## Try it
 
 ```bash
-curl -X POST https://agencyops-api.vercel.app/api/auth/login \
+curl -X POST https://agencyops-api-engsiams-projects.vercel.app/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@agencyops.dev","password":"Admin@123"}'
 
-curl "https://agencyops-api.vercel.app/api/projects?status=in-progress" \
+curl "https://agencyops-api-engsiams-projects.vercel.app/api/projects?status=in-progress" \
   -H "Authorization: Bearer <accessToken>"
 
-curl -X POST https://agencyops-api.vercel.app/api/clients \
+curl -X POST https://agencyops-api-engsiams-projects.vercel.app/api/clients \
   -H "Authorization: Bearer <accessToken>" -H "Content-Type: application/json" \
   -d '{"name":"New Client","company":"New Co","email":"new@co.example","status":"lead"}'
 ```
